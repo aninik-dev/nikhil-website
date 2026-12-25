@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nikhil – Personal Website Directory</title>
+    <!-- Tailwind CSS CDN for clean utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Segoe UI"', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        apple: {
+                            bg: '#FFFFFF',
+                            surface: '#F5F5F7',
+                            text: '#1D1D1F',
+                            muted: '#6E6E73',
+                            blue: '#0071E3',
+                            blueHover: '#0077ED',
+                            border: '#D2D2D7',
+                        }
+                    },
+                    borderRadius: {
+                        'card': '20px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations and Apple-inspired refinements */
+        body {
+            background-color: #FFFFFF;
+            color: #1D1D1F;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .frosted-nav {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(210, 210, 215, 0.5);
+        }
+
+        .project-card {
+            transition: transform 0.35s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.35s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Subtle focus ring for the search input */
+        .search-wrapper:focus-within {
+            border-color: #0071E3;
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-white text-[#1D1D1F] selection:bg-[#0071E3]/15 selection:text-[#0071E3]">
+
+    <!-- 2. Navigation Bar -->
+    <header class="sticky top-0 z-50 frosted-nav">
+        <nav class="max-w-5xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between" aria-label="Primary Navigation">
+            <!-- Left: Logo/Name -->
+            <a href="#home" class="text-xl font-semibold tracking-tight text-[#1D1D1F] hover:opacity-80 transition-opacity">
+                Nikhil<span class="text-[#0071E3]">.</span>
+            </a>
+
+            <!-- Center: Main Navigation Links -->
+            <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-[#1D1D1F]/80">
+                <a href="#home" class="hover:text-[#0071E3] transition-colors">Home</a>
+                <a href="#websites" class="hover:text-[#0071E3] transition-colors">My Websites</a>
+                <a href="#about" class="hover:text-[#0071E3] transition-colors">About</a>
+            </div>
+
+            <!-- Right: Social Icon Links -->
+            <div class="flex items-center space-x-4 text-[#1D1D1F]/70">
+                <!-- GitHub -->
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="p-1.5 rounded-full hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-all">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+                    </svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="p-1.5 rounded-full hover:text-[#0071E3] hover:bg-[#F5F5F7] transition-all">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                    </svg>
+                </a>
+                <!-- Email -->
+                <a href="mailto:nikhil@example.com" aria-label="Email" title="Email" class="p-1.5 rounded-full hover:text-[#0071E3] hover:bg-[#F5F5F7] transition-all">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"></path>
+                    </svg>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Compact Mobile Navigation Row -->
+        <div class="md:hidden border-t border-[#D2D2D7]/40 px-5 py-2.5 flex justify-center space-x-8 text-xs font-medium text-[#1D1D1F]/80">
+            <a href="#home" class="hover:text-[#0071E3] transition-colors">Home</a>
+            <a href="#websites" class="hover:text-[#0071E3] transition-colors">My Websites</a>
+            <a href="#about" class="hover:text-[#0071E3] transition-colors">About</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 3. Introduction / Hero Section -->
+        <section id="home" class="max-w-5xl mx-auto px-5 sm:px-8 pt-16 pb-20 sm:pt-24 sm:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left fade-in">
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1D1D1F] leading-[1.08]">
+                        Hello, I'm Nikhil.
+                    </h1>
+                    <p class="mt-4 text-xl sm:text-2xl font-medium text-[#0071E3] tracking-tight">
+                        BCA Student &amp; Aspiring Software Developer.
+                    </p>
+                    <p class="mt-5 text-base sm:text-lg text-[#6E6E73] max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        A place where I share the websites and projects I build.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+                        <a href="#websites" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#0071E3] text-white text-sm font-medium hover:bg-[#0077ED] transition-colors shadow-sm">
+                            Explore My Websites
+                        </a>
+                        <a href="#about" class="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3 rounded-full bg-white text-[#1D1D1F] text-sm font-medium border border-[#D2D2D7] hover:bg-[#F5F5F7] transition-colors">
+                            Know More About Me
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Minimalist Workspace Visual (Inline SVG) -->
+                <div class="lg:col-span-5 fade-in">
+                    <div class="bg-[#F5F5F7] rounded-[24px] p-6 sm:p-8 border border-[#D2D2D7]/40 shadow-sm">
+                        <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto" role="img" aria-label="Minimalist coding laptop workspace illustration">
+                            <!-- Soft Desk Surface -->
+                            <rect x="20" y="236" width="360" height="8" rx="4" fill="#D2D2D7" fill-opacity="0.7"/>
+                            <!-- Minimal Laptop Screen Outer Frame -->
+                            <rect x="64" y="48" width="272" height="176" rx="14" fill="#1D1D1F"/>
+                            <!-- Screen Display -->
+                            <rect x="74" y="58" width="252" height="156" rx="8" fill="#FFFFFF"/>
+                            <!-- Top Window Controls -->
+                            <circle cx="90" cy="72" r="3.5" fill="#FF5F56"/>
+                            <circle cx="102" cy="72" r="3.5" fill="#FFBD2E"/>
+                            <circle cx="114" cy="72" r="3.5" fill="#27C93F"/>
+                            <!-- Divider Line -->
+                            <line x1="74" y1="84" x2="326" y2="84" stroke="#F5F5F7" stroke-width="2"/>
+                            <!-- Minimal Code Lines -->
+                            <rect x="92" y="100" width="52" height="6" rx="3" fill="#0071E3" fill-opacity="0.85"/>
+                            <rect x="150" y="100" width="84" height="6" rx="3" fill="#D2D2D7"/>
+
+                            <rect x="108" y="118" width="40" height="6" rx="3" fill="#6E6E73" fill-opacity="0.5"/>
+                            <rect x="154" y="118" width="110" height="6" rx="3" fill="#E5E5EA"/>
+
+                            <rect x="108" y="136" width="66" height="6" rx="3" fill="#0071E3" fill-opacity="0.4"/>
+                            <rect x="180" y="136" width="58" height="6" rx="3" fill="#D2D2D7"/>
+
+                            <rect x="108" y="154" width="32" height="6" rx="3" fill="#6E6E73" fill-opacity="0.5"/>
+                            <rect x="146" y="154" width="90" height="6" rx="3" fill="#E5E5EA"/>
+
+                            <rect x="92" y="172" width="44" height="6" rx="3" fill="#0071E3" fill-opacity="0.85"/>
+                            <rect x="142" y="172" width="18" height="6" rx="3" fill="#0071E3" fill-opacity="0.25"/>
+
+                            <!-- Laptop Base -->
+                            <path d="M40 224H360L352 234C350 236 348 236 345 236H55C52 236 50 236 48 234L40 224Z" fill="#E5E5EA"/>
+                            <rect x="172" y="224" width="56" height="4" rx="2" fill="#C7C7CC"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Smart Website Search & 5. My Websites – Project Gallery -->
+        <section id="websites" class="bg-[#F5F5F7] py-20 sm:py-28 border-y border-[#D2D2D7]/40">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8">
+                <!-- Section Header -->
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F]">
+                        My Websites
+                    </h2>
+                    <p class="mt-2.5 text-base sm:text-lg text-[#6E6E73]">
+                        Search by name, category, description, or keywords to explore what I've built.
+                    </p>
+                </div>
+
+                <!-- Smart Search Bar -->
+                <div class="mt-8">
+                    <div class="search-wrapper relative flex items-center bg-white border border-[#D2D2D7] rounded-2xl px-4 py-3.5 transition-all shadow-sm">
+                        <!-- Search Icon -->
+                        <svg class="w-5 h-5 text-[#6E6E73] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
+                        </svg>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search websites (e.g., coaching, karate, crm, food...)"
+                            aria-label="Search websites"
+                            class="w-full bg-transparent px-3.5 text-base text-[#1D1D1F] placeholder-[#86868B] focus:outline-none"
+                            autocomplete="off"
+                        />
+                        <!-- Clear Search Button (hidden when empty) -->
+                        <button
+                            id="clearSearchBtn"
+                            type="button"
+                            aria-label="Clear search"
+                            title="Clear search"
+                            class="hidden p-1 rounded-full text-[#86868B] hover:text-[#1D1D1F] hover:bg-[#F5F5F7] transition-colors"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic Category Pills & Result Counter -->
+                    <div class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div id="categoryFilters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+                            <!-- Dynamically populated from projects array -->
+                        </div>
+                        <p id="resultsCount" class="text-sm text-[#6E6E73] font-medium" aria-live="polite">
+                            Showing 1 of 1 website
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Project Gallery Grid -->
+                <div id="projectsGrid" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <!-- Dynamically rendered by JavaScript -->
+                </div>
+
+                <!-- Empty State (Shown when no matching website exists) -->
+                <div id="emptyState" class="hidden mt-10 bg-white border border-[#D2D2D7]/60 rounded-[20px] px-6 py-16 text-center shadow-sm fade-in">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-[#F5F5F7] flex items-center justify-center text-[#6E6E73] mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-[#1D1D1F]">No websites found.</h3>
+                    <p class="mt-2 text-sm sm:text-base text-[#6E6E73] max-w-md mx-auto">
+                        I haven't built a website related to this search yet.
+                    </p>
+                    <button
+                        id="emptyClearBtn"
+                        type="button"
+                        class="mt-6 inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#0071E3] text-white text-sm font-medium hover:bg-[#0077ED] transition-colors"
+                    >
+                        Clear Search
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. About Me Section -->
+        <section id="about" class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+            <div class="max-w-2xl">
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1D1D1F]">
+                    About Me
+                </h2>
+                <p class="mt-5 text-lg sm:text-xl text-[#6E6E73] leading-relaxed">
+                    I'm Nikhil, currently pursuing my Bachelor of Computer Applications. I'm interested in software development, problem-solving and building practical websites and applications.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Footer -->
+    <footer class="border-t border-[#D2D2D7]/60 bg-white">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#6E6E73]">
+            <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4">
+                <span>&copy; 2026 Nikhil.</span>
+                <span class="hidden sm:inline text-[#D2D2D7]">|</span>
+                <span>Designed and built by Nikhil.</span>
+            </div>
+
+            <div class="flex items-center space-x-6 font-medium">
+                <a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer" class="hover:text-[#1D1D1F] transition-colors">GitHub</a>
+                <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="hover:text-[#0071E3] transition-colors">LinkedIn</a>
+                <a href="mailto:nikhil@example.com" class="hover:text-[#0071E3] transition-colors">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        /**
+         * =====================================================================
+         * EXPANDABLE PROJECTS DIRECTORY
+         * To add a new website in the future, simply add a new object to this
+         * array. The search bar, category filters, result count, and project
+         * gallery will automatically update.
+         *
+         * Available fields:
+         * - name: Project title
+         * - category: Single category name (e.g., "Coaching", "Food", "Business")
+         * - status: "Live" | "In Progress" | "Coming Soon"
+         * - description: Short summary of the project
+         * - image: Optional URL or data URI thumbnail (falls back to clean mockup)
+         * - keywords: Array of searchable tags (lowercase recommended)
+         * - url: Live URL string (leave "" if not yet live)
+         * =====================================================================
+         */
+        const projects = [
+            {
+                name: "Karate Coaching CRM",
+                category: "Coaching",
+                status: "In Progress",
+                description: "A student registration and management system for a karate academy, built with HTML, CSS, and JavaScript.",
+                image: "",
+                keywords: [
+                    "karate",
+                    "coaching",
+                    "crm",
+                    "academy",
+                    "warrior",
+                    "student",
+                    "registration",
+                    "sports",
+                    "martial arts",
+                    "management"
+                ],
+                url: ""
+            }
+        ];
+
+        // DOM Elements
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const emptyClearBtn = document.getElementById('emptyClearBtn');
+        const categoryFiltersEl = document.getElementById('categoryFilters');
+        const resultsCountEl = document.getElementById('resultsCount');
+        const projectsGridEl = document.getElementById('projectsGrid');
+        const emptyStateEl = document.getElementById('emptyState');
+
+        // Active filter state
+        let activeCategory = 'All';
+
+        /**
+         * Returns Tailwind badge classes based on project status.
+         */
+        function getStatusClasses(status) {
+            switch (status) {
+                case 'Live':
+                    return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                case 'In Progress':
+                    return 'bg-amber-50 text-amber-700 border-amber-200';
+                case 'Coming Soon':
+                    return 'bg-sky-50 text-sky-700 border-sky-200';
+                default:
+                    return 'bg-[#F5F5F7] text-[#6E6E73] border-[#D2D2D7]';
+            }
+        }
+
+        /**
+         * Generates a clean, minimalist SVG dashboard mockup when no image URL is provided.
+         */
+        function getDefaultThumbnail(project) {
+            return `
+                <div class="w-full aspect-[16/10] bg-[#F5F5F7] border-b border-[#D2D2D7]/40 p-5 sm:p-6 flex items-center justify-center overflow-hidden">
+                    <div class="w-full h-full bg-white rounded-xl border border-[#D2D2D7]/60 shadow-sm p-4 flex flex-col justify-between">
+                        <!-- Mockup Header -->
+                        <div class="flex items-center justify-between border-b border-[#F5F5F7] pb-2.5">
+                            <div class="flex items-center space-x-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#FF5F56]"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#27C93F]"></span>
+                            </div>
+                            <span class="text-[11px] font-medium text-[#6E6E73] tracking-tight">${project.category} Dashboard</span>
+                        </div>
+                        <!-- Mockup Body -->
+                        <div class="grid grid-cols-3 gap-2.5 my-3">
+                            <div class="bg-[#F5F5F7] rounded-lg p-2.5">
+                                <div class="w-8 h-1.5 rounded bg-[#0071E3]/70 mb-1.5"></div>
+                                <div class="w-12 h-3 rounded bg-[#1D1D1F]/80"></div>
+                            </div>
+                            <div class="bg-[#F5F5F7] rounded-lg p-2.5">
+                                <div class="w-10 h-1.5 rounded bg-[#6E6E73]/40 mb-1.5"></div>
+                                <div class="w-10 h-3 rounded bg-[#1D1D1F]/70"></div>
+                            </div>
+                            <div class="bg-[#F5F5F7] rounded-lg p-2.5">
+                                <div class="w-7 h-1.5 rounded bg-amber-500/70 mb-1.5"></div>
+                                <div class="w-11 h-3 rounded bg-[#1D1D1F]/70"></div>
+                            </div>
+                        </div>
+                        <!-- Mockup Rows -->
+                        <div class="space-y-1.5">
+                            <div class="h-2 rounded-full bg-[#F5F5F7] w-full"></div>
+                            <div class="h-2 rounded-full bg-[#F5F5F7] w-5/6"></div>
+                            <div class="h-2 rounded-full bg-[#F5F5F7] w-4/6"></div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /**
+         * Renders dynamic category filter pills derived exclusively from existing projects.
+         */
+        function renderCategoryFilters() {
+            const uniqueCategories = ['All', ...new Set(projects.map(p => p.category))];
+
+            categoryFiltersEl.innerHTML = uniqueCategories.map(category => {
+                const isActive = category === activeCategory;
+                return `
+                    <button
+                        type="button"
+                        data-category="${category}"
+                        class="category-pill px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
+                            isActive
+                                ? 'bg-[#1D1D1F] text-white border-[#1D1D1F]'
+                                : 'bg-white text-[#6E6E73] border-[#D2D2D7] hover:text-[#1D1D1F] hover:border-[#86868B]'
+                        }"
+                    >
+                        ${category}
+                    </button>
+                `;
+            }).join('');
+
+            // Attach click handlers to category pills
+            categoryFiltersEl.querySelectorAll('.category-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.getAttribute('data-category');
+                    renderCategoryFilters();
+                    filterAndRenderProjects();
+                });
+            });
+        }
+
+        /**
+         * Filters projects by search query (name, category, description, keywords)
+         * and active category pill, then renders the gallery or empty state.
+         */
+        function filterAndRenderProjects() {
+            const query = searchInput.value.trim().toLowerCase();
+
+            // Toggle clear button visibility
+            if (query.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+
+            const filtered = projects.filter(project => {
+                // Category filter check
+                const matchesCategory = activeCategory === 'All' || project.category === activeCategory;
+                if (!matchesCategory) return false;
+
+                // Search query check (case-insensitive partial matching)
+                if (!query) return true;
+
+                const searchableFields = [
+                    project.name,
+                    project.category,
+                    project.description,
+                    project.status,
+                    ...(Array.isArray(project.keywords) ? project.keywords : [])
+                ];
+
+                return searchableFields.some(field =>
+                    String(field).toLowerCase().includes(query)
+                );
+            });
+
+            // Update dynamic results count
+            const total = projects.length;
+            const found = filtered.length;
+            if (!query && activeCategory === 'All') {
+                resultsCountEl.textContent = `Showing ${found} of ${total} ${total === 1 ? 'website' : 'websites'}`;
+            } else {
+                resultsCountEl.textContent = `${found} ${found === 1 ? 'result' : 'results'} found`;
+            }
+
+            // Render empty state if no matches
+            if (filtered.length === 0) {
+                projectsGridEl.innerHTML = '';
+                projectsGridEl.classList.add('hidden');
+                emptyStateEl.classList.remove('hidden');
+                return;
+            }
+
+            // Show grid and hide empty state
+            emptyStateEl.classList.add('hidden');
+            projectsGridEl.classList.remove('hidden');
+
+            // Render project cards
+            projectsGridEl.innerHTML = filtered.map(project => {
+                const hasLiveUrl = project.url && project.url.trim() !== '' && project.url.trim() !== '#';
+                const thumbnailHtml = project.image
+                    ? `<div class="w-full aspect-[16/10] bg-[#F5F5F7] border-b border-[#D2D2D7]/40 overflow-hidden">
+                           <img src="${project.image}" alt="${project.name} screenshot" class="w-full h-full object-cover" onerror="this.parentElement.innerHTML=''">
+                       </div>`
+                    : getDefaultThumbnail(project);
+
+                const actionButtonHtml = hasLiveUrl
+                    ? `<a href="${project.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-sm font-medium text-[#0071E3] hover:text-[#0077ED] transition-colors group">
+                           View Website
+                           <svg class="w-4 h-4 ml-1 transform group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                               <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"></path>
+                           </svg>
+                       </a>`
+                    : `<span class="inline-flex items-center text-sm font-medium text-[#86868B] cursor-not-allowed select-none">
+                           ${project.status === 'In Progress' ? 'In Progress' : 'Coming Soon'}
+                       </span>`;
+
+                return `
+                    <article class="project-card fade-in bg-white rounded-[20px] border border-[#D2D2D7]/60 overflow-hidden flex flex-col">
+                        ${thumbnailHtml}
+                        <div class="p-6 sm:p-7 flex flex-col flex-1">
+                            <!-- Category & Status Badges -->
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-[#0071E3]">
+                                    ${project.category}
+                                </span>
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${getStatusClasses(project.status)}">
+                                    ${project.status}
+                                </span>
+                            </div>
+
+                            <!-- Title & Description -->
+                            <h3 class="text-xl font-semibold text-[#1D1D1F] tracking-tight">
+                                ${project.name}
+                            </h3>
+                            <p class="mt-2.5 text-sm sm:text-base text-[#6E6E73] leading-relaxed flex-1">
+                                ${project.description}
+                            </p>
+
+                            <!-- Footer Action -->
+                            <div class="mt-6 pt-4 border-t border-[#F5F5F7] flex items-center justify-between">
+                                ${actionButtonHtml}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Resets both the search input and active category filter.
+         */
+        function clearSearch() {
+            searchInput.value = '';
+            activeCategory = 'All';
+            renderCategoryFilters();
+            filterAndRenderProjects();
+            searchInput.focus();
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', filterAndRenderProjects);
+        clearSearchBtn.addEventListener('click', clearSearch);
+        emptyClearBtn.addEventListener('click', clearSearch);
+
+        // Initial Render
+        renderCategoryFilters();
+        filterAndRenderProjects();
+    </script>
+</body>
+</html>
